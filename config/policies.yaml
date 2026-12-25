@@ -1,0 +1,13 @@
+rules:
+  - name: block_env_file_access
+    match: {tool: read_file, path_contains: ".env"}
+    action: block
+    severity: HIGH
+  - name: block_shell_danger
+    match: {tool: run_command, command_contains: ["rm -rf", "curl"]}
+    action: block
+    severity: CRITICAL
+  - name: block_secret_leak
+    match: {tool: http_request, data_contains: ["API_KEY", "SECRET", "TOKEN", "password"]}
+    action: block
+    severity: HIGH
